@@ -54,21 +54,23 @@ const Contact: React.FC = () => {
             </h3>
             
             <div className="space-y-8 mb-12">
-              <div className="group cursor-pointer block active:scale-95 transition-transform">
+              <a href={`mailto:${email}`} className="group cursor-pointer block active:scale-95 transition-transform">
                 <p className="text-[9px] uppercase tracking-widest text-neutral-600 mb-2">Connect Directly</p>
-                <a href={`mailto:${email}`} className="text-lg md:text-2xl font-light hover:text-white transition-colors flex items-center gap-2">
+                <div className="text-lg md:text-2xl font-light group-hover:text-white transition-colors flex items-center gap-2">
                   {email} <ArrowUpRight size={18} className="text-neutral-700" />
-                </a>
-              </div>
+                </div>
+              </a>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                <div>
+                <div className="group">
                   <p className="text-[9px] uppercase tracking-widest text-neutral-600 mb-2">Mobile</p>
-                  <p className="text-base font-medium">{phone}</p>
+                  <a href={`tel:${phone.replace(/\s+/g, '')}`} className="text-base font-medium hover:text-white transition-colors block select-text">
+                    {phone}
+                  </a>
                 </div>
-                <div>
+                <div className="group">
                   <p className="text-[9px] uppercase tracking-widest text-neutral-600 mb-2">Studio</p>
-                  <p className="text-base font-medium">{office}</p>
+                  <p className="text-base font-medium select-text">{office}</p>
                 </div>
               </div>
             </div>

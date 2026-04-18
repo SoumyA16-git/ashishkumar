@@ -10,7 +10,7 @@ const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-center gap-10">
           <div className="flex flex-col items-center md:items-start gap-4">
-            <div className="flex items-center gap-4">
+            <a href="#" className="flex items-center gap-4 hover:opacity-80 transition-opacity pointer-events-auto">
               <div className="h-10 sm:h-12 w-auto overflow-hidden flex items-center justify-center">
                 {logo ? (
                   <img src={logo} alt="Logo" className="h-full w-auto object-contain" />
@@ -25,7 +25,7 @@ const Footer: React.FC = () => {
               <span className="text-white font-bold tracking-tight text-lg">
                 {firstName} <span className="text-neutral-500 font-normal">{lastName}</span>
               </span>
-            </div>
+            </a>
             <p className="text-neutral-600 text-xs tracking-tight font-medium text-center md:text-left">
               &copy; {currentYear} {firstName} {lastName}. All rights reserved.
             </p>
@@ -37,7 +37,7 @@ const Footer: React.FC = () => {
                 <a 
                   key={social.name} 
                   href={social.url} 
-                  className="text-[10px] uppercase tracking-[0.2em] font-bold text-neutral-500 hover:text-white transition-colors"
+                  className="text-[10px] uppercase tracking-[0.2em] font-bold text-neutral-500 hover:text-white transition-colors pointer-events-auto"
                 >
                   {social.name}
                 </a>

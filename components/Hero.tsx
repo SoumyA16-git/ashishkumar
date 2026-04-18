@@ -7,7 +7,7 @@ const Hero: React.FC = () => {
   const { firstName, lastName, role, tagline } = portfolioData.identity;
 
   return (
-    <section className="relative min-h-[100dvh] flex flex-col items-center justify-center px-6 overflow-hidden pt-12 md:pt-20 pointer-events-none">
+    <section className="relative min-h-[100dvh] flex flex-col items-center justify-center px-6 overflow-hidden pt-12 md:pt-20">
       <div className="max-w-4xl w-full text-center relative z-10 flex flex-col items-center">
         <div className="inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full glass border-white/10 animate-fade-up shrink-0" style={{ animationDelay: '0.1s' }}>
           <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>

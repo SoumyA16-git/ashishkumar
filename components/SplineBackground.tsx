@@ -10,7 +10,7 @@ const SplineBackground: React.FC = () => {
   }, []);
 
   return (
-    <div 
+    <div
       className="fixed inset-0 -z-10 w-full h-full overflow-hidden bg-[#030303]"
       style={{ isolation: 'isolate' }}
     >
@@ -20,12 +20,12 @@ const SplineBackground: React.FC = () => {
           usually located at the bottom right.
       */}
       <div className={`relative w-full h-full transition-opacity duration-1000 ease-in-out ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-        <iframe 
-          src="https://my.spline.design/aidatamodelinteraction-hqk3yu3oZgocYgqkG610yAMP/" 
-          frameBorder="0" 
-          width="100%" 
+        <iframe
+          src=""
+          frameBorder="0"
+          width="100%"
           height="100%"
-          className="absolute inset-0 w-full h-[110%] scale-[1.3] md:scale-[1.4] origin-center translate-y-[-2%] pointer-events-auto"
+          className="absolute inset-0 w-full h-[110%] scale-[1.3] md:scale-[1.4] origin-center translate-y-[-2%] pointer-events-none"
           title="Spline 3D Scene"
           onLoad={() => setIsLoaded(true)}
         ></iframe>
