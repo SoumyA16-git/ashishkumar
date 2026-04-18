@@ -70,6 +70,12 @@
         -webkit-backdrop-filter: blur(20px);
         border: 1px solid rgba(255, 255, 255, 0.1);
       }
+      @media (max-width: 767px) {
+        .glass {
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+        }
+      }
       
       .no-scrollbar::-webkit-scrollbar { display: none; }
       .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -81,7 +87,7 @@
       .animate-fade-up {
         animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
-      html { scroll-behavior: smooth; }
+      html { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
       h1, h2, h3, p { overflow-wrap: break-word; hyphens: auto; }
       @media (pointer: coarse) {
         * { cursor: auto !important; }

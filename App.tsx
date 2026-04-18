@@ -12,6 +12,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 import SplineBackground from './components/SplineBackground';
+import WhatsAppButton from './components/WhatsAppButton';
 
 const App: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -21,47 +22,10 @@ const App: React.FC = () => {
       setScrolled(window.scrollY > 50);
     };
 
-    // Scroll Proxy Logic:
-    // Since the content is pointer-events-none to let the 3D face follow the mouse,
-    // the browser sends scroll/wheel events to the background iframe.
-    // We catch them here and manually scroll the window.
-    
-    const handleWheel = (e: WheelEvent) => {
-      // Don't intercept if we're scrolling inside a specific interactive element
-      const target = e.target as HTMLElement;
-      if (target.closest('.pointer-events-auto, a, button, input, textarea')) return;
-      
-      window.scrollBy({
-        top: e.deltaY,
-        behavior: 'auto'
-      });
-    };
-
-    let touchStartY = 0;
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0].pageY;
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      const target = e.target as HTMLElement;
-      if (target.closest('.pointer-events-auto, a, button, input, textarea')) return;
-
-      const touchY = e.touches[0].pageY;
-      const deltaY = touchStartY - touchY;
-      window.scrollBy(0, deltaY);
-      touchStartY = touchY;
-    };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('wheel', handleWheel, { passive: false });
-    window.addEventListener('touchstart', handleTouchStart, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: false });
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('wheel', handleWheel);
-      window.removeEventListener('touchstart', handleTouchStart);
-      window.removeEventListener('touchmove', handleTouchMove);
     };
   }, []);
 
@@ -69,11 +33,11 @@ const App: React.FC = () => {
     <div className="relative min-h-screen selection:bg-white selection:text-black bg-transparent overflow-x-hidden">
       <CustomCursor />
       
-      {/* 3D Background - Interactive z-index 0 */}
+      {/* 3D Background - purely decorative, no interaction */}
       <SplineBackground />
       
-      {/* Content Layer - Passthrough z-index 10 */}
-      <div className="relative z-10 w-full pointer-events-none">
+      {/* Content Layer - fully interactive */}
+      <div className="relative z-10 w-full">
         <Navbar scrolled={scrolled} />
         
         <main>
@@ -90,20 +54,11 @@ const App: React.FC = () => {
         <Footer />
       </div>
 
-      <style>{`
-        /* Global rules for interaction passthrough */
-        main section, footer { pointer-events: none !important; }
-        
-        /* Re-enable for specific elements */
-        .pointer-events-auto, 
-        a, button, input, textarea, .glass, 
-        [role="button"], #custom-cursor { 
-          pointer-events: auto !important; 
-        }
+      {/* Floating WhatsApp Button */}
+      <WhatsAppButton />
 
-        /* Ensure smooth rendering */
+      <style>{`
         body { background: #030303; }
-        iframe { pointer-events: auto !important; }
       `}</style>
     </div>
   );

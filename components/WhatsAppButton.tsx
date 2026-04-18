@@ -47,7 +47,6 @@ const WhatsAppButton: React.FC = () => {
           50% { transform: scale(1.15); opacity: 0.2; }
           100% { transform: scale(0.9); opacity: 0.5; }
         }
-
         @keyframes wa-slide-in {
           from { opacity: 0; transform: translateX(12px) scale(0.9); }
           to { opacity: 1; transform: translateX(0) scale(1); }
@@ -60,7 +59,6 @@ const WhatsAppButton: React.FC = () => {
           from { opacity: 0; transform: scale(0.3) rotate(-180deg); }
           to { opacity: 1; transform: scale(1) rotate(0deg); }
         }
-
         .wa-btn-entrance {
           animation: wa-entrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
@@ -74,9 +72,9 @@ const WhatsAppButton: React.FC = () => {
           isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       >
-        {/* Tooltip / Message bubble */}
+        {/* Tooltip / Message bubble — hidden on mobile to save space */}
         {showTooltip && (
-          <div className="wa-tooltip-enter hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl rounded-br-md glass border border-white/10 shadow-2xl max-w-[220px]">
+          <div className="wa-tooltip-enter hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl rounded-br-md bg-[#111]/90 border border-white/10 shadow-2xl max-w-[220px]">
             <div className="flex flex-col gap-0.5">
               <span className="text-[10px] uppercase tracking-[0.15em] font-bold text-white/40">
                 Quick Connect
@@ -123,7 +121,7 @@ const WhatsAppButton: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
-            className={`wa-btn-entrance relative flex items-center justify-center w-14 h-14 rounded-full bg-white/[0.07] border border-white/15 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:bg-white/15 hover:border-white/25 hover:shadow-[0_8px_40px_rgba(255,255,255,0.1)] active:scale-90 transition-all duration-300 cursor-pointer group`}
+            className="wa-btn-entrance relative flex items-center justify-center w-14 h-14 rounded-full bg-white/[0.07] border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:bg-white/15 hover:border-white/25 hover:shadow-[0_8px_40px_rgba(255,255,255,0.1)] active:scale-90 transition-all duration-300 cursor-pointer group"
           >
             {/* WhatsApp SVG icon - monochrome white to match theme */}
             <svg
